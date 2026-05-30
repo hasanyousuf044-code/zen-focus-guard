@@ -1,24 +1,55 @@
 # zen-focus-guard
 
 
-# 🧘 Zen Focus & Guard v7.0
-**Advanced Video Enhancer & Distraction Blocker**
+# 🛡️ Zen Focus & Guard
+**Zen Focus & Guard** হলো একটি শক্তিশালী ক্রোম এক্সটেনশন যা আপনার ব্রাউজিং অভিজ্ঞতাকে আরও সুন্দর, নিরাপদ এবং ফোকাসড করতে তৈরি করা হয়েছে। এটি অপ্রয়োজনীয় ডিস্ট্রাকশন দূর করে আপনাকে আপনার কাজে মনোনিবেশ করতে সাহায্য করে।
 
-Developed by **Yousuf Hasan (Tiger)**, ZenFocus Guard is a powerful browser extension designed to optimize your study environment on YouTube and other educational platforms.
+---
 
-## 🚀 Features
-- **Visual Optimization:** Sharpens video quality and enhances color saturation for better clarity.
-- **Distraction Killer:** Automatically blocks YouTube Shorts, Home Feed, and Comments to keep you focused.
-- **Cyber Shield:** Real-time protection against malicious sites and intrusive downloads.
-- **Ad-Free Experience:** Intelligent ad-skipping technology for uninterrupted learning.
+## ✨ মূল ফিচারসমূহ (Key Features)
 
-## 🛡️ License & Copyright
-Copyright (c) 2026 Yousuf Hasan. **All Rights Reserved.**
-Unauthorized copying, modification, or distribution of this software is strictly prohibited. This project is private property and any attempt to rebrand or redistribute it without written consent will lead to legal action.
+- 🎨 **Color Enhancer:** ওয়েবসাইটের কালার ব্যালেন্স ঠিক করে চোখের আরাম নিশ্চিত করে।
+- 🚀 **Ad Skipper & Blocker:** ইউটিউব এবং অন্যান্য সাইটের বিরক্তিকর অ্যাড থেকে মুক্তি।
+- 🔞 **Adult Content Blocker:** অনাকাঙ্ক্ষিত এবং অ্যাডাল্ট কন্টেন্ট স্বয়ংক্রিয়ভাবে ব্লক করে।
+- 📺 **YouTube Optimization:** শর্টস (Shorts), ফিড এবং কমেন্ট সেকশন ব্লক করার সুবিধা।
+- 🛡️ **Privacy Guard:** ট্র্যাকার এবং ডেটা চুরি থেকে আপনার ব্রাউজিংকে সুরক্ষিত রাখে।
+- 🌙 **Dark Mode Support:** রাতে ব্রাউজিং করার জন্য আরামদায়ক ডার্ক থিম।
 
-## 📦 Installation
-1. Download the extension folder.
-2. Go to `chrome://extensions/` in your browser.
-3. Enable **Developer Mode**.
-4. Click **Load unpacked** and select the folder.
-5.
+---
+
+## 🛠️ টেকনোলজি (Tech Stack)
+
+এই প্রজেক্টটি তৈরিতে ব্যবহার করা হয়েছে:
+- **Language:** JavaScript (ES6+)
+- **Manifest:** Version 3 (Latest Chrome Standard)
+- **UI Design:** HTML5, CSS3 (Custom Dark & Cyan Theme)
+- **APIs:** Chrome Storage API, Declarative Net Request API
+
+---
+
+## 🚀 লোকাল সেটআপ (Installation)
+
+যেহেতু এই প্রজেক্টটি বর্তমানে **Private**, তাই এটি ব্যবহারের জন্য নিচের ধাপগুলো অনুসরণ করুন:
+
+1. এই রিপোজিটরি থেকে ফাইলগুলো ডাউনলোড বা ক্লোন করুন।
+2. গুগল ক্রোম ব্রাউজার ওপেন করুন এবং `chrome://extensions/` এ যান।
+3. উপরের ডানদিকের **"Developer mode"** অপশনটি চালু করুন।
+4. **"Load unpacked"** বাটনে ক্লিক করে আপনার প্রজেক্ট ফোল্ডারটি সিলেক্ট করুন।
+5. ব্যস! আপনার এক্সটেনশন এখন ব্যবহারের জন্য তৈরি।
+
+---
+
+## 🔒 গোপনীয়তা এবং নিরাপত্তা (Privacy & Security)
+
+এই প্রজেক্টটি সম্পূর্ণ নিরাপদ এবং ব্যবহারকারীর কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না। এটি শুধুমাত্র লোকাল স্টোরেজ ব্যবহার করে আপনার সেটিংসগুলো মনে রাখার জন্য।
+
+---
+
+## 📝 আপডেট নোটস (Recent Updates)
+- [x] UI কালার থিম ইমপ্লিমেন্টেশন (#64ffda & #233554)
+- [x] ডাইনামিক ফিডব্যাক বাটন যুক্ত করা হয়েছে।
+- [ ] ফিউচার আপডেট: কাস্টম ওয়েবসাইট ব্লকিং লিস্ট।
+
+---
+*Developed with ❤️ by [Yousuf Hasan]* 
+*contribution with ❤️ by [Gemini(modal: 3.1 pro) & claude(modal: sonnet 4.6) Free version]* 
