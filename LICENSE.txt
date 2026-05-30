@@ -1,0 +1,11 @@
+Copyright (c) 2026 Yousuf Hasan (Tiger). All Rights Reserved.
+
+This software and its source code are the intellectual property of Yousuf Hasan. 
+Permission is hereby granted to view the source code solely for educational and personal review purposes. 
+
+Strictly Prohibited Actions:
+1. Copying, modifying, or distributing this code without explicit written permission.
+2. Renaming, rebranding, or publishing this software under any other author's name.
+3. Commercial utilization of any parts of this repository.
+
+Any unauthorized duplication or attribution fraud will be subject to international copyright laws and GitHub Terms of Service violations.
