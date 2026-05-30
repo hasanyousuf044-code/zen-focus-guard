@@ -2,54 +2,52 @@
 
 
 # 🛡️ Zen Focus & Guard
-**Zen Focus & Guard** হলো একটি শক্তিশালী ক্রোম এক্সটেনশন যা আপনার ব্রাউজিং অভিজ্ঞতাকে আরও সুন্দর, নিরাপদ এবং ফোকাসড করতে তৈরি করা হয়েছে। এটি অপ্রয়োজনীয় ডিস্ট্রাকশন দূর করে আপনাকে আপনার কাজে মনোনিবেশ করতে সাহায্য করে।
+**A Chrome extension for a distraction-free and safe browsing experience.** [একটি ক্রোম এক্সটেনশন যা আপনার ব্রাউজিংকে ডিস্ট্রাকশন-মুক্ত এবং নিরাপদ রাখবে।]
 
 ---
 
-## ✨ মূল ফিচারসমূহ (Key Features)
+## ✨ Key Features [মূল বৈশিষ্ট্যসমূহ]
 
-- 🎨 **Color Enhancer:** ওয়েবসাইটের কালার ব্যালেন্স ঠিক করে চোখের আরাম নিশ্চিত করে।
-- 🚀 **Ad Skipper & Blocker:** ইউটিউব এবং অন্যান্য সাইটের বিরক্তিকর অ্যাড থেকে মুক্তি।
-- 🔞 **Adult Content Blocker:** অনাকাঙ্ক্ষিত এবং অ্যাডাল্ট কন্টেন্ট স্বয়ংক্রিয়ভাবে ব্লক করে।
-- 📺 **YouTube Optimization:** শর্টস (Shorts), ফিড এবং কমেন্ট সেকশন ব্লক করার সুবিধা।
-- 🛡️ **Privacy Guard:** ট্র্যাকার এবং ডেটা চুরি থেকে আপনার ব্রাউজিংকে সুরক্ষিত রাখে।
-- 🌙 **Dark Mode Support:** রাতে ব্রাউজিং করার জন্য আরামদায়ক ডার্ক থিম।
-
----
-
-## 🛠️ টেকনোলজি (Tech Stack)
-
-এই প্রজেক্টটি তৈরিতে ব্যবহার করা হয়েছে:
-- **Language:** JavaScript (ES6+)
-- **Manifest:** Version 3 (Latest Chrome Standard)
-- **UI Design:** HTML5, CSS3 (Custom Dark & Cyan Theme)
-- **APIs:** Chrome Storage API, Declarative Net Request API
+- 🎨 **Color Enhancer [কালার এনহ্যান্সার]:** Adjusts website colors for eye comfort. [চোখের আরামের জন্য ওয়েবসাইটের রঙ সামঞ্জস্য করে।]
+- 🚀 **Ad Skipper [অ্যাড স্কিপার]:** Automatically skips annoying YouTube ads. [বিরক্তিকর ইউটিউব অ্যাড স্বয়ংক্রিয়ভাবে স্কিপ করে।]
+- 🔞 **Adult Blocker [অ্যাডাল্ট ব্লকার]:** Blocks inappropriate content automatically. [অনাকাঙ্ক্ষিত এবং অ্যাডাল্ট কন্টেন্ট ব্লক করে।]
+- 📺 **YouTube Focus [ইউটিউব ফোকাস]:** Hides Shorts, comments, and distractions. [ইউটিউব শর্টস, কমেন্ট এবং অপ্রয়োজনীয় জিনিস লুকিয়ে রাখে।]
+- 🛡️ **Privacy Guard [প্রাইভেসি গার্ড]:** Keeps your browsing safe from trackers. [ট্র্যাকার থেকে আপনার ব্রাউজিং সুরক্ষিত রাখে।]
+- 🌙 **Dark Mode [ডার্ক মোড]:** Comfortable theme for night-time usage. [রাতে ব্যবহারের জন্য আরামদায়ক ডার্ক থিম।]
 
 ---
 
-## 🚀 লোকাল সেটআপ (Installation)
+## 🛠️ Technologies Used [ব্যবহৃত প্রযুক্তি]
 
-যেহেতু এই প্রজেক্টটি বর্তমানে **Private**, তাই এটি ব্যবহারের জন্য নিচের ধাপগুলো অনুসরণ করুন:
-
-1. এই রিপোজিটরি থেকে ফাইলগুলো ডাউনলোড বা ক্লোন করুন।
-2. গুগল ক্রোম ব্রাউজার ওপেন করুন এবং `chrome://extensions/` এ যান।
-3. উপরের ডানদিকের **"Developer mode"** অপশনটি চালু করুন।
-4. **"Load unpacked"** বাটনে ক্লিক করে আপনার প্রজেক্ট ফোল্ডারটি সিলেক্ট করুন।
-5. ব্যস! আপনার এক্সটেনশন এখন ব্যবহারের জন্য তৈরি।
+- **JavaScript (ES6+)** [জাভাস্ক্রিপ্ট]
+- **HTML5 & CSS3** [এইচটিএমএল এবং সিএসএস]
+- **Chrome Extension Manifest V3** [ক্রোম এক্সটেনশন ম্যানিফেস্ট ভার্সন ৩]
+- **Chrome Storage API** [ক্রোম স্টোরেজ এপিআই]
 
 ---
 
-## 🔒 গোপনীয়তা এবং নিরাপত্তা (Privacy & Security)
+## 🚀 Local Installation [যেভাবে ইনস্টল করবেন]
 
-এই প্রজেক্টটি সম্পূর্ণ নিরাপদ এবং ব্যবহারকারীর কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না। এটি শুধুমাত্র লোকাল স্টোরেজ ব্যবহার করে আপনার সেটিংসগুলো মনে রাখার জন্য।
+1. **Download/Clone the repository.** [এই রিপোজিটরি থেকে ফাইলগুলো ডাউনলোড করুন।]
+2. **Open Chrome and go to `chrome://extensions/`.** [ক্রোম ব্রাউজার ওপেন করে `chrome://extensions/` এ যান।]
+3. **Enable "Developer mode" (top right).** [উপরের ডানদিকে থাকা "Developer mode" অপশনটি চালু করুন।]
+4. **Click "Load unpacked" and select the project folder.** ["Load unpacked" বাটনে ক্লিক করে প্রজেক্ট ফোল্ডারটি সিলেক্ট করুন।]
+5. **Pin the extension and start using it!** [এক্সটেনশনটি পিন করুন এবং ব্যবহার শুরু করুন!]
 
 ---
 
-## 📝 আপডেট নোটস (Recent Updates)
-- [x] UI কালার থিম ইমপ্লিমেন্টেশন (#64ffda & #233554)
-- [x] ডাইনামিক ফিডব্যাক বাটন যুক্ত করা হয়েছে।
-- [ ] ফিউচার আপডেট: কাস্টম ওয়েবসাইট ব্লকিং লিস্ট।
+## 🔒 Privacy & Security [গোপনীয়তা এবং নিরাপত্তা]
+
+- **No data collection:** All your settings stay locally on your PC. [কোনো তথ্য সংগ্রহ করা হয় না; সব সেটিংস আপনার পিসিতেই থাকে।]
+- **Safe & Fast:** Optimized for performance without slowing down your browser. [এটি আপনার ব্রাউজারকে স্লো না করেই দ্রুত কাজ করতে সক্ষম।]
+
+---
+
+## 📝 Recent Updates [সাম্প্রতিক আপডেট]
+- [x] Implemented Cyan & Dark Blue UI. [সায়ান এবং ডার্ক ব্লু ইউআই যুক্ত করা হয়েছে।]
+- [x] Added dynamic feedback button. [ডাইনামিক ফিডব্যাক বাটন যোগ করা হয়েছে।]
 
 ---
 *Developed with ❤️ by [Yousuf Hasan]* 
+---
 *contribution with ❤️ by [Gemini(modal: 3.1 pro) & claude(modal: sonnet 4.6) Free version]* 
