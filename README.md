@@ -1,7 +1,7 @@
 # zen-focus-guard
 
 
-# 🧘 ZenFocus Guard v7.0
+# 🧘 Zen Focus & Guard v7.0
 **Advanced Video Enhancer & Distraction Blocker**
 
 Developed by **Yousuf Hasan (Tiger)**, ZenFocus Guard is a powerful browser extension designed to optimize your study environment on YouTube and other educational platforms.
