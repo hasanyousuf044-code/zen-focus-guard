@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Zen Focus & Guard</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .legal-page { padding-top: 100px; min-height: 100vh; }
+    .legal-container { max-width: 800px; margin: 0 auto; padding: 60px 24px; }
+    .legal-header { text-align: center; margin-bottom: 56px; }
+    .legal-header h1 { font-size: 2.2rem; margin-bottom: 12px; }
+    .legal-header p { color: var(--text-muted); font-size: 0.9rem; }
+    .legal-section { margin-bottom: 40px; }
+    .legal-section h2 { font-size: 1.15rem; color: var(--accent); margin-bottom: 14px; font-weight: 700; }
+    .legal-section p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 12px; font-size: 0.95rem; }
+    .legal-section ul { list-style: none; margin: 12px 0; }
+    .legal-section ul li { color: var(--text-secondary); padding: 6px 0 6px 24px; position: relative; line-height: 1.7; font-size: 0.95rem; }
+    .legal-section ul li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+    .legal-divider { height: 1px; background: var(--border); margin: 40px 0; }
+    .legal-footer { text-align: center; margin-top: 60px; padding-top: 32px; border-top: 1px solid var(--border); }
+    .legal-footer a { color: var(--accent); text-decoration: none; }
+    .legal-footer a:hover { text-decoration: underline; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); text-decoration: none; font-size: 0.9rem; margin-bottom: 32px; transition: all 0.2s; }
+    .back-link:hover { gap: 12px; }
+    .highlight-box { background: rgba(100,255,218,0.04); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin: 16px 0; }
+    .highlight-box p { margin: 0; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; }
+    .highlight-box strong { color: var(--accent); }
+    code { background: rgba(100,255,218,0.08); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); color: var(--accent); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(7,16,31,0.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:14px 0;">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="icons/icon128.png" alt="Zen Focus & Guard">
+        <span>ZEN FOCUS & GUARD</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#install">Install</a>
+        <a href="index.html#about">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="legal-page">
+    <div class="legal-container">
+      <a href="index.html" class="back-link">← Back to Home</a>
+
+      <div class="legal-header">
+        <span class="eyebrow">Your Data, Your Control</span>
+        <h1>Privacy Policy</h1>
+        <p>Effective Date: July 2026 &nbsp;|&nbsp; Last Updated: July 2026</p>
+      </div>
+
+      <div class="legal-section">
+        <p>At Zen Focus & Guard, created by Yousuf Hasan, we believe that privacy is a fundamental human right. Our primary objective is to enhance your digital focus and guard your online environment—not to monetize or monitor your personal life.</p>
+        <p>This Privacy Policy explains our strict practices regarding data handling for both the Zen Focus & Guard browser extension and its official landing page.</p>
+      </div>
+
+      <div class="legal-divider"></div>
+
+      <div class="legal-section">
+        <h2>1. Core Philosophy: Zero Personal Data Collection</h2>
+        <div class="highlight-box">
+          <p>We operate under a strict <strong>"No Data Collection"</strong> policy.</p>
+        </div>
+        <ul>
+          <li>We <strong>DO NOT</strong> collect, track, store, or transmit your personal information.</li>
+          <li>We <strong>DO NOT</strong> track your browsing history, visited URLs, search queries, or online behavior.</li>
+          <li>We <strong>DO NOT</strong> collect your IP address, device fingerprints, or location data.</li>
+          <li>We <strong>DO NOT</strong> sell, rent, or monetize any user data to third parties, advertisers, or data brokers.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h2>2. Local Data Processing & Storage</h2>
+        <p>Zen Focus & Guard functions almost entirely on your local device.</p>
+        <p>Any preferences, custom configurations, or settings you adjust within the extension (such as enabling/disabling specific block modules or adjusting video color enhancement parameters) are stored strictly locally on your browser via standard local storage APIs (<code>chrome.storage.local</code>). This data never leaves your machine.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>3. Transparency: Why Extension Permissions Are Required</h2>
+        <p>To deliver distraction-free browsing, block intrusive content, and enhance video visual quality, Zen Focus & Guard requires specific technical permissions within your browser. Here is why each permission is needed:</p>
+        <ul>
+          <li><strong>Declarative Net Request / Web Request Permissions:</strong> Used strictly to identify and block distraction engines (Shorts, Reels, adult content, trackers, and intrusive ad scripts) locally before they render on your screen.</li>
+          <li><strong>Storage Permission:</strong> Used solely to save your local extension settings (e.g., dark mode preferences, custom toggle states) directly in your browser.</li>
+          <li><strong>Scripting / Active Tab Access:</strong> Used strictly to apply visual real-time filters (such as video color enhancement and visual noise reduction) on the page you are currently viewing.</li>
+        </ul>
+        <p>None of these permissions are used to monitor, record, or extract your personal browsing activity.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>4. Website Privacy (Official Landing Page)</h2>
+        <p>Visiting our official landing page is completely private.</p>
+        <ul>
+          <li>The website operates without invasive tracking pixels, aggressive marketing cookies, or fingerprinting scripts.</li>
+          <li>We do not use third-party behavioral analytics to build user profiles.</li>
+        </ul>
+      </div>
+
+      <div class="legal-section">
+        <h2>5. Third-Party Services & External Connections</h2>
+        <p>Zen Focus & Guard does not embed third-party advertising networks, analytics software, or telemetry frameworks. The extension operates autonomously on your device without making unauthorized background connections to external servers.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>6. Compliance with Web Store Developer Policies</h2>
+        <p>Zen Focus & Guard complies fully with the Chrome Web Store Developer Conditions, Microsoft Edge Add-ons Policies, and international data protection standards (including GDPR and CCPA). We adhere strictly to the principle of "Minimal Permissions Necessary"—requesting only the technical capabilities required to provide core features.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>7. Changes to This Privacy Policy</h2>
+        <p>We may update this Privacy Policy from time to time to reflect technical upgrades or legal requirements. Any updates will be published on this page with an updated "Last Updated" date.</p>
+      </div>
+
+      <div class="legal-section">
+        <h2>8. Contact & Developer Information</h2>
+        <p>If you have any questions, feedback, or inquiries regarding this Privacy Policy or our software practices, please contact the developer:</p>
+        <ul>
+          <li><strong>Developer:</strong> Yousuf Hasan</li>
+          <li><strong>Project:</strong> Zen Focus & Guard</li>
+          <li><strong>GitHub Repository & Updates:</strong> <a href="https://github.com/hasanyousuf044-code" target="_blank" style="color:var(--accent);">github.com/hasanyousuf044-code</a></li>
+        </ul>
+      </div>
+
+      <div class="legal-footer">
+        <p>For permissions or legal inquiries, contact the developer through <a href="index.html#feedback">official channels</a>.</p>
+        <p style="margin-top:16px;color:var(--text-muted);font-size:0.8rem;">Last updated: July 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid var(--border);padding:32px 0;text-align:center;">
+    <div class="container">
+      <p style="color:var(--text-muted);font-size:0.8rem;">© 2026 Zen Focus & Guard. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
