@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zen1focus1guard1landing1page",
+  "compatibility_date": "2026-07-27",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "zen-focus-landing-v2"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
