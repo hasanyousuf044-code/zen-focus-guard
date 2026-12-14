@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Zen Focus &amp; Guard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 370px;
+      background: #07101f;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      color: #b0c8e0;
+      overflow-x: hidden;
+    }
+
+    .hdr {
+      background: linear-gradient(160deg, #0b2040 0%, #061428 100%);
+      padding: 12px 14px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(100,255,218,0.2);
+    }
+    .hdr-left { display: flex; align-items: center; gap: 12px; }
+    .hdr-logo {
+      width: 42px; height: 42px; border-radius: 10px;
+      filter: drop-shadow(0 0 10px rgba(100,255,218,0.55));
+      flex-shrink: 0; image-rendering: crisp-edges;
+    }
+    .hdr-text { display: flex; flex-direction: column; gap: 3px; }
+    .hdr-name { font-size: 13px; font-weight: 800; color: #64ffda; letter-spacing: 1.2px; }
+    .hdr-ver  { font-size: 9px; color: #2a5068; letter-spacing: 0.3px; }
+    .pulse {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #64ffda; box-shadow: 0 0 7px #64ffda;
+      animation: pulse-anim 2.5s ease-in-out infinite; flex-shrink: 0;
+    }
+    @keyframes pulse-anim {
+      0%,100% { opacity:1; box-shadow: 0 0 7px #64ffda; }
+      50%      { opacity:0.3; box-shadow: 0 0 2px #64ffda; }
+    }
+
+    .feedback-bar {
+      padding: 7px 12px;
+      background: rgba(100,255,218,0.04);
+      border-bottom: 1px solid rgba(100,255,218,0.1);
+    }
+    .feedback-btn {
+      width: 100%; background: transparent; color: #64ffda;
+      border: 1px solid rgba(100,255,218,0.35); border-radius: 6px;
+      padding: 6px 10px; font-family: inherit; font-size: 11px;
+      font-weight: 600; cursor: pointer; display: flex;
+      align-items: center; justify-content: center; gap: 7px;
+      transition: background 0.18s, border-color 0.18s; letter-spacing: 0.3px;
+    }
+    .feedback-btn:hover { background: rgba(100,255,218,0.1); border-color: #64ffda; }
+
+    .slider-section {
+      padding: 8px 12px 7px;
+      background: rgba(100,255,218,0.03);
+      border-bottom: 1px solid rgba(100,255,218,0.08);
+    }
+    .slider-label {
+      font-size: 9px; color: #2a5878; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 7px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .slider-label .sl-val { color: #64ffda; font-size: 10px; letter-spacing: 0; font-weight: 700; }
+    .slider-wrap { display: flex; align-items: center; gap: 8px; }
+    .slider-hint { font-size: 9px; color: #1e3a50; white-space: nowrap; flex-shrink: 0; }
+    .slider-wrap input[type="range"] {
+      -webkit-appearance: none; flex: 1; height: 4px;
+      background: linear-gradient(90deg, #64ffda var(--pct,40%), #1a3050 var(--pct,40%));
+      border-radius: 2px; outline: none; cursor: pointer;
+    }
+    .slider-wrap input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 15px; height: 15px;
+      background: #64ffda; border-radius: 50%;
+      box-shadow: 0 0 6px rgba(100,255,218,0.55);
+      cursor: pointer; transition: transform 0.1s;
+    }
+    .slider-wrap input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+    .body {
+      padding: 6px 12px 4px;
+      max-height: 380px;
+      overflow-y: auto;
+    }
+    .body::-webkit-scrollbar { width: 3px; }
+    .body::-webkit-scrollbar-thumb { background: #1a3850; border-radius: 2px; }
+
+    .sec {
+      font-size: 8.5px; font-weight: 700;
+      color: #1e4560; letter-spacing: 2.8px; text-transform: uppercase;
+      padding: 9px 2px 5px; display: block;
+    }
+
+    .row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(100,255,218,0.07);
+      border-radius: 9px; padding: 8px 10px; margin-bottom: 5px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .row:hover { background: rgba(100,255,218,0.07); border-color: rgba(100,255,218,0.22); }
+    .row-left { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; }
+    .ico  { font-size: 17px; width: 22px; text-align: center; flex-shrink: 0; }
+    .info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .name { font-size: 11.5px; font-weight: 600; color: #bcd2e8; white-space: nowrap; display: block; }
+    .desc { font-size: 9.5px; color: #2a4860; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+    .sw { position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0; margin-left: 8px; cursor: pointer; }
+    .sw input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .track {
+      position: absolute; inset: 0; background: #0c1e30;
+      border: 1.5px solid #1a3550; border-radius: 22px;
+      transition: background 0.22s, border-color 0.22s, box-shadow 0.22s;
+    }
+    .track::before {
+      content: ''; position: absolute;
+      width: 16px; height: 16px; top: 1px; left: 1px;
+      background: #263e54; border-radius: 50%;
+      transition: transform 0.22s, background 0.22s;
+    }
+    .sw input:checked ~ .track { background: #64ffda; border-color: #64ffda; box-shadow: 0 0 8px rgba(100,255,218,0.45); }
+    .sw input:checked ~ .track::before { transform: translateX(18px); background: #041020; }
+
+    .footer {
+      padding: 10px 14px 11px;
+      border-top: 1px solid rgba(100,255,218,0.1);
+      background: linear-gradient(135deg, rgba(100,255,218,0.05), rgba(0,160,130,0.03));
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .author {
+      font-size: 12.5px; font-weight: 800;
+      background: linear-gradient(90deg, #64ffda 0%, #00e5ff 50%, #64ffda 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; animation: shine 2.5s linear infinite; letter-spacing: 0.5px;
+    }
+    @keyframes shine { from { background-position: 0% center; } to { background-position: 200% center; } }
+    .ver { font-size: 8.5px; color: #162535; letter-spacing: 0.4px; }
+    .vpn-stat { display:flex; align-items:center; gap:6px; }
+    .vpn-ic   { font-size:12px; width:16px; text-align:center; flex-shrink:0; }
+    .vpn-tx   { font-size:9.5px; color:#4a8a70; letter-spacing:.2px; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-left">
+      <img class="hdr-logo" src="icons/icon48.png" alt="Zen Focus &amp; Guard">
+      <div class="hdr-text">
+        <span class="hdr-name">ZEN FOCUS &amp; GUARD</span>
+        <span class="hdr-ver">v7.0 — Tiger Edition — All Features Active</span>
+      </div>
+    </div>
+    <div class="pulse" title="Extension active"></div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div class="feedback-bar">
+    <button class="feedback-btn" id="feedbackBtn">
+      💬 Share Feedback / Report Bug
+    </button>
+  </div>
+
+  <!-- VIDEO QUALITY SLIDER -->
+  <div class="slider-section">
+    <div class="slider-label">
+      🎬 Video Quality Level
+      <span class="sl-val" id="qualityVal">Balanced</span>
+    </div>
+    <div class="slider-wrap">
+      <span class="slider-hint">Off</span>
+      <input type="range" id="qualitySlider" min="0" max="5" step="1" value="2">
+      <span class="slider-hint">Max</span>
+    </div>
+  </div>
+
+  <!-- FEATURE ROWS -->
+  <div class="body">
+
+    <div class="sec">🎬 Video Enhancement</div>
+
+    <div class="row">
+      <div class="row-left"><span class="ico">🎨</span>
+        <div class="info">
+          <span class="name">Video Color Enhancer</span>
+          <span class="desc">Boost contrast &amp; brightness (no tint)</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="colorEnhancer"><span class="track"></span></label>
+    </div>
+
+    <div class="row">
+      <div class="row-left">
+        <span class="ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+            <rect x="2" y="4" width="16" height="11" rx="1.5" stroke="#64ffda" stroke-width="1.4" fill="none"/>
+            <line x1="7" y1="19" x2="13" y2="19" stroke="#64ffda" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="10" y1="15" x2="10" y2="19" stroke="#64ffda" stroke-width="1.4"/>
+            <path d="M19 8l3-3 0 6z" fill="#64ffda"/>
+          </svg>
+        </span>
+        <div class="info">
+          <span class="name">Video Resolution Enhancer</span>
+          <span class="desc">Auto-match video quality to your monitor</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="videoResEnhancer"><span class="track"></span></label>
+    </div>
+
+    <div class="sec">📺 YouTube Controls</div>
+
+    <div class="row">
+      <div class="row-left">
+        <span class="ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+            <rect x="8" y="2" width="8" height="14" rx="2" stroke="#64ffda" stroke-width="1.4" fill="none"/>
+            <path d="M10.5 6.5L13.5 8.5L10.5 10.5V6.5Z" fill="#64ffda"/>
+            <line x1="3" y1="3" x2="21" y2="21" stroke="#ff4d6a" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="info">
+          <span class="name">YouTube Shorts Blocker 📵</span>
+          <span class="desc">Block + redirect to motivation popup</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="ytShortsBlocker"><span class="track"></span></label>
+    </div>
+
+    <div class="row">
+      <div class="row-left">
+        <span class="ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+            <rect x="3" y="4" width="18" height="4" rx="1" stroke="#64ffda" stroke-width="1.4" fill="none"/>
+            <rect x="3" y="10" width="18" height="4" rx="1" stroke="#64ffda" stroke-width="1.4" fill="none"/>
+            <rect x="3" y="16" width="18" height="4" rx="1" stroke="#64ffda" stroke-width="1.4" fill="none"/>
+            <line x1="2" y1="2" x2="22" y2="22" stroke="#ff4d6a" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="info">
+          <span class="name">YouTube Feed Blocker</span>
+          <span class="desc">Hides feed &amp; shows focus reminder text</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="ytFeedBlocker"><span class="track"></span></label>
+    </div>
+
+    <div class="row">
+      <div class="row-left"><span class="ico">💬</span>
+        <div class="info">
+          <span class="name">YouTube Comment Blocker</span>
+          <span class="desc">Hide comment section on all videos</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="ytCommentBlocker"><span class="track"></span></label>
+    </div>
+
+    <div class="row">
+      <div class="row-left"><span class="ico">💡</span>
+        <div class="info">
+          <span class="name">YouTube Motivation Card</span>
+          <span class="desc">Fresh motivational quote on every home visit</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="motivationCard"><span class="track"></span></label>
+    </div>
+
+    <div class="sec">🔐 Security &amp; Privacy</div>
+
+    <!-- Global Ad Blocker — unique icon: stop-sign SVG (⛔ style) -->
+    <div class="row">
+      <div class="row-left">
+        <span class="ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+            <polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" stroke="#ff4d6a" stroke-width="1.5" fill="rgba(255,77,106,0.08)" stroke-linejoin="round"/>
+            <line x1="6" y1="12" x2="18" y2="12" stroke="#ff4d6a" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="info">
+          <span class="name">Global Ad Blocker</span>
+          <span class="desc">Block ads &amp; trackers — YouTube-safe</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="globalAdBlocker"><span class="track"></span></label>
+    </div>
+
+    <div class="row">
+      <div class="row-left"><span class="ico">🍪</span>
+        <div class="info">
+          <span class="name">Third-Party Cookie Blocker</span>
+          <span class="desc">Block cross-site tracking cookies on all sites</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="thirdPartyCookieBlock"><span class="track"></span></label>
+    </div>
+
+    <div class="row">
+      <div class="row-left"><span class="ico">⚡</span>
+        <div class="info">
+          <span class="name">Speed Boost</span>
+          <span class="desc">Preconnect, smarter image loading, strip tracking pixels</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="speedBoost"><span class="track"></span></label>
+    </div>
+
+    <div class="row">
+      <div class="row-left"><span class="ico">🔞</span>
+        <div class="info">
+          <span class="name">Adult Site Blocker</span>
+          <span class="desc">Block 100+ adult sites — hard block, no bypass</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="adultBlocker"><span class="track"></span></label>
+    </div>
+
+    <div class="row">
+      <div class="row-left">
+        <span class="ico">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+            <path d="M9 3.5C5.5 3.5 2.5 6.5 1 9c1.5 2.5 4.5 5.5 8 5.5s6.5-3 8-5.5C15.5 6.5 12.5 3.5 9 3.5z" stroke="#64ffda" stroke-width="1.3" fill="none"/>
+            <circle cx="9" cy="9" r="2.5" stroke="#64ffda" stroke-width="1.3" fill="none"/>
+            <line x1="2.5" y1="2.5" x2="15.5" y2="15.5" stroke="#ff4d6a" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="info">
+          <span class="name">NSFW Content Filter</span>
+          <span class="desc">Blur explicit images &amp; videos on any site</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="nsfwFilter"><span class="track"></span></label>
+    </div>
+
+    <div class="row">
+      <div class="row-left">
+        <span class="ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+            <path d="M12 2C10.3 2 9 3.3 9 5v.3C6.7 6.2 5 8.4 5 11v5l-2 2v1h18v-1l-2-2v-5c0-2.6-1.7-4.8-4-5.7V5c0-1.7-1.3-3-3-3z" stroke="#64ffda" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+            <path d="M9 19a3 3 0 0 0 6 0" stroke="#64ffda" stroke-width="1.4" fill="none"/>
+            <line x1="3" y1="3" x2="21" y2="21" stroke="#ff4d6a" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="info">
+          <span class="name">Hide Notifications</span>
+          <span class="desc">Block all push permission prompts &amp; banners</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="notificationBlock"><span class="track"></span></label>
+    </div>
+
+    <div class="row">
+      <div class="row-left"><span class="ico">🛡️</span>
+        <div class="info">
+          <span class="name">Cyber Shield</span>
+          <span class="desc">Block popup spam, fake alerts &amp; redirects</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="cyberShield"><span class="track"></span></label>
+    </div>
+
+    <div class="row">
+      <div class="row-left"><span class="ico">🔒</span>
+        <div class="info">
+          <span class="name">Download Guard</span>
+          <span class="desc">Confirm dialog before any file download</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="downloadGuard"><span class="track"></span></label>
+    </div>
+
+    <div class="row">
+      <div class="row-left"><span class="ico">👁️</span>
+        <div class="info">
+          <span class="name">Privacy Guard</span>
+          <span class="desc">Block location &amp; clipboard abuse</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="privacyGuard"><span class="track"></span></label>
+    </div>
+
+    <div class="sec">🎯 Focus Tools</div>
+
+    <!-- Reels Blocker — unique icon: film-strip with slash (distinct from ad blocker) -->
+    <div class="row">
+      <div class="row-left">
+        <span class="ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="#64ffda" stroke-width="1.4" fill="none"/>
+            <rect x="3" y="8"  width="3" height="3" rx=".5" fill="#64ffda" opacity=".7"/>
+            <rect x="3" y="13" width="3" height="3" rx=".5" fill="#64ffda" opacity=".7"/>
+            <rect x="18" y="8"  width="3" height="3" rx=".5" fill="#64ffda" opacity=".7"/>
+            <rect x="18" y="13" width="3" height="3" rx=".5" fill="#64ffda" opacity=".7"/>
+            <circle cx="12" cy="12" r="3.5" stroke="#64ffda" stroke-width="1.2" fill="none"/>
+            <line x1="4" y1="4" x2="20" y2="20" stroke="#ff4d6a" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="info">
+          <span class="name">Reels Blocker</span>
+          <span class="desc">Block Reels on FB, Instagram, TikTok — mutes audio</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="reelsBlocker"><span class="track"></span></label>
+    </div>
+
+    <!-- Social Media Feed Blocker — unique icon: phone with feed lines crossed out -->
+    <div class="row">
+      <div class="row-left">
+        <span class="ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+            <rect x="7" y="2" width="10" height="20" rx="2" stroke="#64ffda" stroke-width="1.4" fill="none"/>
+            <line x1="9"  y1="7"  x2="15" y2="7"  stroke="#64ffda" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
+            <line x1="9"  y1="10" x2="15" y2="10" stroke="#64ffda" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
+            <line x1="9"  y1="13" x2="13" y2="13" stroke="#64ffda" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
+            <line x1="5"  y1="5"  x2="19" y2="19" stroke="#ff4d6a" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="info">
+          <span class="name">Social Media Feed Blocker</span>
+          <span class="desc">Block feeds on FB, IG, X, Reddit, TikTok, LinkedIn</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="socialFeedBlocker"><span class="track"></span></label>
+    </div>
+
+    <!-- Pomodoro Timer -->
+    <div class="row">
+      <div class="row-left">
+        <span class="ico">⏱️</span>
+        <div class="info">
+          <span class="name">Pomodoro Timer</span>
+          <span class="desc">Floating countdown with sound, on any page</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="pomodoroEnabled" id="pomoToggle"><span class="track"></span></label>
+    </div>
+
+    <div id="pomoCard" style="display:none;margin:-4px 0 8px;background:rgba(100,255,218,0.05);border:1px solid rgba(100,255,218,0.2);border-radius:11px;padding:16px 14px;">
+      <div id="pomoDisplay" style="text-align:center;font-size:30px;font-weight:800;color:#64ffda;letter-spacing:2px;font-family:'Segoe UI',monospace;margin-bottom:12px;text-shadow:0 0 14px rgba(100,255,218,.4);">00:00:00</div>
+
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:12px;">
+        <input type="number" id="pomoH" min="0" max="23" value="0" style="width:40px;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(100,255,218,.25);border-radius:6px;color:#cfe8f5;font-size:12px;padding:5px 2px;">
+        <span style="color:#3a6080;font-size:11px;">h</span>
+        <input type="number" id="pomoM" min="0" max="59" value="25" style="width:40px;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(100,255,218,.25);border-radius:6px;color:#cfe8f5;font-size:12px;padding:5px 2px;">
+        <span style="color:#3a6080;font-size:11px;">m</span>
+        <input type="number" id="pomoS" min="0" max="59" value="0" style="width:40px;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(100,255,218,.25);border-radius:6px;color:#cfe8f5;font-size:12px;padding:5px 2px;">
+        <span style="color:#3a6080;font-size:11px;">s</span>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button id="pomoStart" style="flex:1;background:linear-gradient(135deg,#64ffda,#00c9a7);color:#061428;border:none;border-radius:8px;padding:9px 0;font-size:12.5px;font-weight:800;cursor:pointer;">Start</button>
+        <button id="pomoPause" style="flex:1;background:rgba(255,255,255,.06);color:#9cc2dc;border:1px solid rgba(100,255,218,.25);border-radius:8px;padding:9px 0;font-size:12.5px;font-weight:700;cursor:pointer;">Pause</button>
+        <button id="pomoReset" style="flex:1;background:rgba(255,255,255,.06);color:#9cc2dc;border:1px solid rgba(100,255,218,.25);border-radius:8px;padding:9px 0;font-size:12.5px;font-weight:700;cursor:pointer;">Reset</button>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span style="font-size:11.5px;color:#7aafcc;">🔔 Completion sound</span>
+        <select id="pomoSound" style="background:rgba(255,255,255,.05);border:1px solid rgba(100,255,218,.25);border-radius:6px;color:#cfe8f5;font-size:11px;padding:4px 6px;">
+          <option value="chime">Chime (default)</option>
+          <option value="soft">Soft Gen-Z</option>
+          <option value="powerful">Powerful</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span style="font-size:11.5px;color:#7aafcc;">🔊 Tick sound each second</span>
+        <label class="sw" style="transform:scale(.8)"><input type="checkbox" data-key="pomodoroTickSound" id="pomoTick"><span class="track"></span></label>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:11.5px;color:#7aafcc;">🖥️ Default to full screen</span>
+        <label class="sw" style="transform:scale(.8)"><input type="checkbox" data-key="pomodoroFullscreen" id="pomoFS"><span class="track"></span></label>
+      </div>
+    </div>
+
+    <div class="sec">🔒 Privacy VPN</div>
+
+    <div class="row" id="vpnRow">
+      <div class="row-left">
+        <span class="ico" style="display:flex;align-items:center;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z" fill="#1e3a8a"/>
+            <path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z" stroke="#3b82f6" stroke-width="2"/>
+            <text x="12" y="15.5" fill="#ffffff" font-size="6.5" font-weight="bold" font-family="sans-serif" text-anchor="middle" letter-spacing="0.5">VPN</text>
+          </svg>
+        </span>
+        <div class="info">
+          <span class="name" id="vpnLabel">Privacy VPN — OFF</span>
+          <span class="desc" id="vpnDesc">Privacy shields active</span>
+        </div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="vpnMode" id="vpnToggle"><span class="track"></span></label>
+    </div>
+
+    <!-- VPN Status card — shown when VPN is ON -->
+    <div id="vpnCard" style="display:none;margin-bottom:8px;background:rgba(100,255,218,0.06);border:1px solid rgba(100,255,218,0.25);border-radius:9px;padding:10px 12px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <div id="vpnDot" style="width:8px;height:8px;border-radius:50%;background:#64ffda;box-shadow:0 0 6px #64ffda;animation:pulse-anim 2s infinite;flex-shrink:0;"></div>
+        <span style="font-size:11px;font-weight:700;color:#64ffda;letter-spacing:.5px;">MAXIMUM PRIVACY MODE ACTIVE</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div class="vpn-stat"><span class="vpn-ic">🛡️</span><span class="vpn-tx">WebRTC IP Leak — BLOCKED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🎨</span><span class="vpn-tx">Canvas Fingerprint — SPOOFED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🔊</span><span class="vpn-tx">Audio Fingerprint — NOISED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🔤</span><span class="vpn-tx">Font Fingerprint — BLOCKED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">💻</span><span class="vpn-tx">Hardware ID — SPOOFED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🔋</span><span class="vpn-tx">Battery Tracking — BLOCKED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">📡</span><span class="vpn-tx">Tracking Beacons — BLOCKED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🌐</span><span class="vpn-tx">DNS Prefetch Leak — BLOCKED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🕐</span><span class="vpn-tx">Timezone — Spoofed to UTC</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🔗</span><span class="vpn-tx">Referrer — Stripped</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🖥️</span><span class="vpn-tx">Screen Resolution — SPOOFED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🔌</span><span class="vpn-tx">Plugin/MimeType — SPOOFED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🎮</span><span class="vpn-tx">WebGL GPU Info — BLOCKED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">📋</span><span class="vpn-tx">Clipboard Read — PROTECTED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🎙️</span><span class="vpn-tx">Media Devices — ANONYMISED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🔐</span><span class="vpn-tx">Permissions API — SPOOFED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🌍</span><span class="vpn-tx">Locale / Language — NORMALISED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🧩</span><span class="vpn-tx">Privacy Sandbox APIs — BLOCKED</span></div>
+        <div class="vpn-stat"><span class="vpn-ic">🌐</span><span class="vpn-tx">DNS Prefetch Leak — BLOCKED</span></div>
+        <div class="vpn-stat" style="margin-top:4px;padding-top:6px;border-top:1px dashed rgba(100,255,218,.15);">
+          <span class="vpn-ic">⏱️</span><span class="vpn-tx" style="color:#64ffda;font-weight:700;">Timing Precision — REDUCED</span>
+        </div>
+      </div>
+      <div style="margin-top:8px;font-size:8.5px;color:#1e4060;line-height:1.6;">
+        ⚠ Some JS patches apply fully after next page refresh
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="author">✦ Yousuf Hasan ✦</span>
+    <span class="ver">Zen Focus &amp; Guard — v7.0 Tiger Edition · 18 VPN Shields</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

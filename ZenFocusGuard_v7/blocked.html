@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blocked — Zen Focus &amp; Guard</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  @keyframes glow{0%,100%{box-shadow:0 0 24px rgba(100,255,218,.15)}50%{box-shadow:0 0 44px rgba(100,255,218,.35)}}
+  @keyframes dotPulse{0%,100%{opacity:.4}50%{opacity:1}}
+  @keyframes shine{from{background-position:0% center}to{background-position:200% center}}
+  @keyframes gridDrift{from{background-position:0 0}to{background-position:40px 40px}}
+  body{background:#060e1c;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       font-family:'Segoe UI',system-ui,-apple-system,sans-serif;overflow:hidden;position:relative}
+  body::before{content:'';position:fixed;inset:0;
+    background-image:linear-gradient(rgba(100,255,218,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(100,255,218,.035) 1px,transparent 1px);
+    background-size:40px 40px;animation:gridDrift 8s linear infinite;pointer-events:none;z-index:0}
+  body::after{content:'';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:600px;height:600px;background:radial-gradient(circle,rgba(100,255,218,.06) 0%,transparent 65%);
+    pointer-events:none;z-index:0}
+  .card{position:relative;z-index:1;
+    background:linear-gradient(160deg,#0c2040 0%,#061528 55%,#0d2545 100%);
+    border:1.5px solid rgba(100,255,218,.22);border-radius:22px;padding:44px 40px 36px;
+    max-width:500px;width:92vw;text-align:center;
+    animation:fadeUp .5s ease forwards,glow 3.5s ease-in-out 1s infinite;overflow:hidden}
+  .card::before{content:'';position:absolute;top:-70px;right:-70px;width:220px;height:220px;
+    background:radial-gradient(circle,rgba(100,255,218,.09) 0%,transparent 70%);pointer-events:none}
+  .logo-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:18px}
+  .logo-img{width:76px;height:76px;border-radius:17px;animation:pulse 2.6s infinite;
+    filter:drop-shadow(0 0 18px rgba(100,255,218,.55));display:block}
+  .logo-fallback{font-size:68px;animation:pulse 2.5s infinite;
+    filter:drop-shadow(0 0 16px rgba(100,255,218,.5));display:none}
+  .feature-emoji{font-size:36px;display:block;margin-top:2px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+  h1{font-size:19px;font-weight:800;color:#ff4d6a;letter-spacing:1.2px;text-transform:uppercase;
+     margin-bottom:14px;line-height:1.35}
+  .desc{color:#4a7090;font-size:13.5px;line-height:1.85;margin-bottom:20px}
+  .desc .hl{color:#64ffda;font-weight:700}
+  .quote-box{background:rgba(100,255,218,.05);border:1px solid rgba(100,255,218,.14);
+    border-radius:13px;padding:16px 20px;margin-bottom:26px;text-align:left;position:relative}
+  .quote-mark{font-size:52px;color:rgba(100,255,218,.12);font-family:Georgia,serif;line-height:.4;
+    display:block;margin-bottom:6px;user-select:none}
+  .quote-text{font-size:13.5px;color:#b0cce0;line-height:1.75;font-style:italic;margin-bottom:10px}
+  .quote-author{font-size:11px;color:#64ffda;font-weight:700;letter-spacing:.3px}
+  .live-badge{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:20px}
+  .live-dot{width:7px;height:7px;border-radius:50%;background:#64ffda;box-shadow:0 0 6px #64ffda;
+    animation:dotPulse 1.8s infinite}
+  .live-txt{font-size:9.5px;font-weight:700;color:#64ffda;letter-spacing:2.5px;text-transform:uppercase}
+  .btn-back{background:linear-gradient(135deg,#64ffda 0%,#00c9a7 100%);color:#060f1e;border:none;
+    border-radius:11px;padding:13px 38px;font-size:14px;font-weight:800;cursor:pointer;
+    letter-spacing:.5px;font-family:inherit;transition:opacity .2s,transform .15s;
+    display:inline-flex;align-items:center;gap:7px}
+  .btn-back:hover{opacity:.88;transform:translateY(-2px)}
+  .btn-back:active{transform:translateY(0)}
+  .footer-badge{margin-top:22px;font-size:9.5px;color:#1a3448;letter-spacing:.4px}
+  .brand-text{margin-top:6px;font-size:10.5px;font-weight:800;
+    background:linear-gradient(90deg,#64ffda,#00e5ff,#64ffda);background-size:200% auto;
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    animation:shine 2.5s linear infinite;display:block}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo-wrap">
+    <img class="logo-img" id="logoImg" src="icons/icon128.png" alt="Zen Focus &amp; Guard">
+    <div class="logo-fallback" id="logoFallback">🛡️</div>
+    <span class="feature-emoji" id="featureEmoji">🔞</span>
+  </div>
+  <div class="live-badge">
+    <div class="live-dot"></div>
+    <span class="live-txt">Zen Focus &amp; Guard — Active</span>
+  </div>
+  <h1 id="titleText">Content Blocked</h1>
+  <p class="desc" id="descText"></p>
+  <div class="quote-box">
+    <span class="quote-mark">"</span>
+    <p class="quote-text" id="quoteText">Loading...</p>
+    <p class="quote-author" id="quoteAuthor">— Zen Focus &amp; Guard</p>
+  </div>
+  <button class="btn-back" id="backBtn">← Go Back</button>
+  <p class="footer-badge">Zen Focus &amp; Guard v7.0 · by Yousuf Hasan</p>
+  <span class="brand-text">✦ Stay Focused · Stay Disciplined · Win ✦</span>
+</div>
+<script src="blocked.js"></script>
+</body>
+</html>
